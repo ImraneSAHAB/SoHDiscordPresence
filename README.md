@@ -44,13 +44,14 @@ A lightweight, standalone Discord Rich Presence integration for **Ship of Harkin
 
 ---
 
-## Drop-in mod (`version.dll`)
+## Drop-in mod (`versionOOT.dll`)
 
 The same presence without a separate program: a DLL that the game loads by itself.
 
-1. Download [`mod/bin/version.dll`](mod/bin/version.dll).
+1. Download [`mod/bin/versionOOT.dll`](mod/bin/versionOOT.dll).
 2. Put it next to `soh.exe`, not in the `mods` folder.
-3. Start the game with the Discord desktop app open.
+3. Rename it to `version.dll`. The game only loads it under that exact name.
+4. Start the game with the Discord desktop app open.
 
 Discord then shows the location and the hearts, such as `Kokiri Forest` and `❤️ 2.5/3`, instead of the age of Link.
 
