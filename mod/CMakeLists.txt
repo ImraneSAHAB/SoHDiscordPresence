@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.15)
+project(DiscordPresenceMod CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+    add_compile_options(/W3 /utf-8)
+    add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
+else()
+    add_compile_options(-Wall -Wextra)
+endif()
+
+add_executable(game_tests tests/game_tests.cpp src/game.cpp src/config.cpp)
+enable_testing()
+add_test(NAME game_tests COMMAND game_tests)
+
+if(WIN32)
+    add_library(version SHARED src/main.cpp src/version_proxy.cpp src/discord_ipc.cpp src/symbols.cpp
+        src/config.cpp src/game.cpp src/version.def)
+    set_target_properties(version PROPERTIES PREFIX "")
+    if(MINGW)
+        target_link_options(version PRIVATE -static -s)
+    endif()
+endif()

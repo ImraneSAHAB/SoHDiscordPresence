@@ -44,6 +44,30 @@ A lightweight, standalone Discord Rich Presence integration for **Ship of Harkin
 
 ---
 
+## Drop-in mod (`version.dll`)
+
+The same presence without a separate program: a DLL that the game loads by itself.
+
+1. Download [`mod/bin/version.dll`](mod/bin/version.dll).
+2. Put it next to `soh.exe`, not in the `mods` folder.
+3. Start the game with the Discord desktop app open.
+
+Discord then shows the location and the hearts, such as `Kokiri Forest` and `❤️ 2.5/3`, instead of the age of Link.
+
+To remove the mod, delete `version.dll`. Do not run `SOHDiscordPresence.exe` at the same time, or two programs will fight over the same status.
+
+- **Game versions**: Ship of Harkinian 9.3.3 is recognized directly. For other versions, the addresses are read from the `debug` folder shipped with the game, so keep that folder. Without it, only the game name and the elapsed time are displayed.
+- **Settings (optional)**: create `SoHDiscordPresence.json` next to the game, with any of the keys of [`config.json`](config.json) except `process_name` and `hide_console`.
+- **Something is wrong?** `SoHDiscordPresence.log`, next to the game, says which game version was found and whether Discord answered.
+- **Antivirus**: the DLL is not signed, so Windows or an antivirus may warn about it. The source code is in [`mod/src`](mod/src).
+- **Linux and Steam Deck (Wine or Proton)**: add `WINEDLLOVERRIDES="version=n,b"` to the launch command. The Discord app must be reachable from Wine.
+
+The game asks Windows for `version.dll`, and Windows looks in the game folder first. The mod passes every call on to the real system file and only reads the memory of the game, never writes to it.
+
+To build it, run [`mod/build.bat`](mod/build.bat) (CMake with Visual Studio or MinGW-w64). It also runs the tests.
+
+---
+
 ## 🛠️ Building from Source
 
 To compile the application manually on Windows using the included `build.bat`:
